@@ -503,5 +503,106 @@ async function changeTheme(theme){
   }
 
   currentUser=data.user;
+
+async function uploadAvatar(){
+  if(!currentUser)return;
+
+  const file=document.getElementById('avatarFile').files[0];
+  const msg=document.getElementById('avatarMessage');
+
+  if(!file){
+    msg.textContent='Please choose a picture first.';
+    return;
+  }
+
+  if(file.size>3*1024*1024){
+    msg.textContent='Please choose a picture smaller than 3 MB.';
+    return;
+  }
+
+  msg.textContent='Uploading...';
+
+  const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
+  const path=currentUser.id+'/'+Date.now()+'-'+safeName;
+
+  const {error:uploadError}=await db.storage
+    .from('profile-pictures')
+    .upload(path,file,{cacheControl:'3600',upsert:false});
+
+  if(uploadError){
+    msg.textContent=uploadError.message;
+    return;
+  }
+
+  const {data:urlData}=db.storage
+    .from('profile-pictures')
+    .getPublicUrl(path);
+
+  const avatarUrl=urlData.publicUrl;
+
+  const {data,error}=await db.auth.updateUser({
+    data:{
+      ...(currentUser.user_metadata||{}),
+      avatar_url:avatarUrl
+    }
+  });
+
+  if(error){
+    msg.textContent=error.message;
+    return;
+  }
+
+  currentUser=data.user;
+  updateAvatarUI(avatarUrl);
+  msg.textContent='Profile picture saved! ♡';
+}
+
+function updateAvatarUI(url){
+  const top=document.getElementById('topAvatar');
+  const settings=document.getElementById('settingsAvatar');
+  const topFallback=document.getElementById('topAvatarFallback');
+  const settingsFallback=document.getElementById('settingsAvatarFallback');
+
+  if(url){
+    top.src=url;
+    settings.src=url;
+    top.classList.remove('hidden');
+    settings.classList.remove('hidden');
+    topFallback.classList.add('hidden');
+    settingsFallback.classList.add('hidden');
+  }else{
+    top.classList.add('hidden');
+    settings.classList.add('hidden');
+    topFallback.classList.remove('hidden');
+    settingsFallback.classList.remove('hidden');
+  }
+}
+
+function copyWebsite(){
+  const link='https://moshieeesae-ops.github.io/dear-diary/';
+
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(link)
+      .then(()=>alert('Website link copied! ♡'))
+      .catch(()=>prompt('Copy your website link:',link));
+  }else{
+    prompt('Copy your website link:',link);
+  }
+}
+
+db.auth.getSession().then(({data,error})=>{
+  if(error){
+    message(error.message);
+    return;
+  }
+
+  if(data.session){
+    loadApp();
+  }
+});
+</script>
+</body>
+</html>
+
 }
  
