@@ -2,172 +2,262 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>dear, diary ♡</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dear Diary ♡</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
+*{box-sizing:border-box}
+body{margin:0;background:#fff7fa;color:#674b56;font-family:'DM Sans',sans-serif}
+header{background:#fff;padding:18px 22px;border-bottom:1px solid #f5dce6;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
+.logo{font:italic 26px 'Playfair Display';color:#c77999}
+button{border:0;border-radius:12px;padding:11px 16px;background:#d991ae;color:white;font-weight:600;cursor:pointer}
+button.secondary{background:#f8e5ed;color:#a85f7d}
+button.danger{background:#fff0f2;color:#b85b70}
+nav{display:flex;gap:8px;overflow-x:auto;padding:14px;background:#fff;position:sticky;top:65px;z-index:4}
+nav button{white-space:nowrap}
+main{max-width:850px;margin:28px auto;padding:0 18px}
+h1,h2{font-family:'Playfair Display',serif;font-weight:500}
+h1{font-size:34px;color:#b66f8d}
+h2{font-size:25px}
+.card{background:white;border:1px solid #f3dce5;border-radius:20px;padding:22px;margin:16px 0;box-shadow:0 5px 20px #d9a9bc12}
+input,textarea,select{width:100%;padding:13px;margin:8px 0 15px;border:1px solid #edcedb;border-radius:12px;background:#fffbfd;color:#674b56;font:inherit}
+textarea{min-height:150px;resize:vertical}
+label{font-size:13px;font-weight:700}
+.muted{color:#a88d98;font-size:13px}
+.entry{border-bottom:1px solid #f5e5eb;padding:14px 0}
+.entry:last-child{border:0}
+.entry h3{margin:0 0 5px;font-family:'Playfair Display';font-size:20px}
+.hidden{display:none!important}
+.center{text-align:center}
+#auth{max-width:440px;margin:55px auto;padding:20px}
+#auth .card{padding:26px}
+footer{text-align:center;color:#b99aa7;padding:35px;font-size:12px}
+</style>
 </head>
 <body>
 
-    <header>
-        <p class="tiny">୨୧ a little space for myself ୨୧</p>
-        <h1>dear, diary ♡</h1>
-        <p>collecting little moments, one page at a time.</p>
-    </header>
+<header>
+  <div class="logo">dear diary ♡</div>
+  <button class="secondary" onclick="showPage('settings')">⚙</button>
+</header>
 
-    <nav>
-        <a href="#home">home</a>
-        <a href="#write">write</a>
-        <a href="#memories">memories</a>
-        <a href="#about">about</a>
-    </nav>
+<section id="auth">
+  <div class="card center">
+    <h1>your little safe space ♡</h1>
+    <p class="muted">A place for your thoughts, feelings, and memories.</p>
+    <div id="authMessage" class="muted"></div>
+    <label>Email</label>
+    <input id="email" type="email" placeholder="your@email.com">
+    <label>Password</label>
+    <input id="password" type="password" placeholder="At least 6 characters">
+    <button style="width:100%;margin:5px 0" onclick="signUp()">Create account</button>
+    <button class="secondary" style="width:100%" onclick="signIn()">Log in</button>
+  </div>
+</section>
 
-    <main id="home">
+<div id="app" class="hidden">
+<nav>
+  <button onclick="showPage('home')">Home</button>
+  <button onclick="showPage('diary')">My Diary</button>
+  <button onclick="showPage('calendar')">Calendar</button>
+  <button onclick="showPage('memories')">Memories</button>
+  <button onclick="showPage('settings')">Settings</button>
+</nav>
 
-        <section class="welcome">
-            <p class="date" id="today"></p>
-            <h2>hello, lovely soul ♡</h2>
-            <p>take a deep breath. you're allowed to begin again.</p>
-        </section>
+<main>
+<section id="home">
+  <h1>hello, dear ♡</h1>
+  <p class="muted">Every day is a page in your story.</p>
+  <div class="card center">
+    <h2>♡ welcome to your diary ♡</h2>
+    <p>Write freely. Your thoughts belong here.</p>
+    <button onclick="showPage('diary')">Write an entry</button>
+  </div>
+  <div class="card">
+    <h2>your latest memories</h2>
+    <div id="latest" class="muted">Loading...</div>
+  </div>
+</section>
 
-        <section id="write" class="diary-box">
-            <h2>♡ today's little entry</h2>
-            <input id="entryTitle" type="text"
-                placeholder="give your entry a title...">
+<section id="diary" class="hidden">
+  <h1>my diary ♡</h1>
+  <div class="card">
+    <h2>write a new entry</h2>
+    <label>Title</label>
+    <input id="entryTitle" placeholder="A little title...">
+    <label>How are you feeling?</label>
+    <select id="entryMood">
+      <option>😊 Happy</option><option>🥰 Loved</option>
+      <option>😔 Sad</option><option>😴 Tired</option>
+      <option>😌 Calm</option><option>😤 Frustrated</option>
+      <option>🥺 Anxious</option>
+    </select>
+    <label>Your thoughts</label>
+    <textarea id="entryContent" placeholder="Dear diary..."></textarea>
+    <button onclick="saveEntry()">Save entry ♡</button>
+  </div>
+  <div class="card">
+    <h2>all my entries</h2>
+    <div id="entries">Loading...</div>
+  </div>
+</section>
 
-            <select id="mood">
-                <option value="☁️">☁️ feeling cloudy</option>
-                <option value="🌷">🌷 feeling happy</option>
-                <option value="🌧️">🌧️ feeling sad</option>
-                <option value="🦋">🦋 feeling peaceful</option>
-                <option value="✨">✨ feeling excited</option>
-                <option value="🌙">🌙 feeling tired</option>
-            </select>
+<section id="calendar" class="hidden">
+  <h1>my calendar ♡</h1>
+  <div class="card">
+    <p>Choose a date to see your diary entries.</p>
+    <input id="calendarDate" type="date" onchange="showCalendarEntries()">
+    <div id="calendarEntries" class="muted">Choose a date above.</div>
+  </div>
+</section>
 
-            <textarea id="entryText"
-                placeholder="dear diary, today..."></textarea>
+<section id="memories" class="hidden">
+  <h1>little memories ♡</h1>
+  <div class="card">
+    <p class="muted">A collection of the moments you've written about.</p>
+    <div id="memoryList">Loading...</div>
+  </div>
+</section>
 
-            <button onclick="saveEntry()">save my entry ♡</button>
-            <p id="message"></p>
-        </section>
+<section id="settings" class="hidden">
+  <h1>settings ⚙</h1>
+  <div class="card">
+    <h2>your account</h2>
+    <p id="accountEmail" class="muted"></p>
+    <button class="danger" onclick="signOut()">Log out</button>
+  </div>
+  <div class="card center">
+    <p class="logo">dear diary ♡</p>
+    <p class="muted">Made with love, for your little moments.</p>
+  </div>
+</section>
+</main>
+</div>
 
-        <section id="memories" class="memories">
-            <h2>♡ little memories</h2>
-            <p>your saved thoughts and moments live here.</p>
-            <div id="entries">
-                <p class="empty">no memories yet. let's make some! ♡</p>
-            </div>
-        </section>
+<footer>made with ♡ just for your memories</footer>
 
-        <section id="about" class="about">
-            <h2>about this little space ♡</h2>
-            <p>
-                this is my personal corner of the internet.
-                a place where i can write freely, keep memories,
-                and appreciate the little things in life.
-            </p>
-        </section>
+<script>
+const SUPABASE_URL = "PASTE_YOUR_PROJECT_URL_HERE";
+const SUPABASE_KEY = "PASTE_YOUR_PUBLISHABLE_KEY_HERE";
 
-    </main>
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+let currentUser = null;
+let diaryEntries = [];
 
-    <footer>
-        made with love, just for me ୨୧
-    </footer>
+function message(text){
+  document.getElementById('authMessage').textContent = text;
+}
 
-    <script>
-        const today = new Date();
+async function signUp(){
+  const email = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value;
+  if(!email || password.length < 6){message('Enter a valid email and password with at least 6 characters.');return;}
+  const {error} = await db.auth.signUp({
+    email,password,
+    options:{emailRedirectTo:location.origin + location.pathname}
+  });
+  message(error ? error.message : 'Account created! Check your email to confirm your account.');
+}
 
-        document.getElementById("today").textContent =
-            today.toLocaleDateString("en-US", {
-                weekday: "long",
-                year: "numeric",
-                month: "long",
-                day: "numeric"
-            });
+async function signIn(){
+  const email = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value;
+  const {error} = await db.auth.signInWithPassword({email,password});
+  message(error ? error.message : 'Logging in...');
+  if(!error) await loadApp();
+}
 
-        let diaryEntries = JSON.parse(
-            localStorage.getItem("myDiaryEntries") || "[]"
-        );
+async function signOut(){
+  await db.auth.signOut();
+  currentUser = null;
+  document.getElementById('app').classList.add('hidden');
+  document.getElementById('auth').classList.remove('hidden');
+  message('You have logged out.');
+}
 
-        function displayEntries() {
-            const container = document.getElementById("entries");
+async function loadApp(){
+  const {data:{user}} = await db.auth.getUser();
+  if(!user)return;
+  currentUser = user;
+  document.getElementById('auth').classList.add('hidden');
+  document.getElementById('app').classList.remove('hidden');
+  document.getElementById('accountEmail').textContent = user.email;
+  await loadEntries();
+}
 
-            if (diaryEntries.length === 0) {
-                container.innerHTML =
-                    '<p class="empty">no memories yet. let\'s make some! ♡</p>';
-                return;
-            }
+function showPage(page){
+  ['home','diary','calendar','memories','settings'].forEach(p=>{
+    document.getElementById(p).classList.toggle('hidden',p!==page);
+  });
+}
 
-            container.innerHTML = "";
+async function loadEntries(){
+  const {data,error} = await db.from('diary_entries')
+    .select('*').order('created_at',{ascending:false});
+  if(error){alert(error.message);return;}
+  diaryEntries = data || [];
+  renderEntries();
+}
 
-            diaryEntries.forEach((entry, index) => {
-                const card = document.createElement("article");
-                card.className = "memory-card";
+async function saveEntry(){
+  const title = document.getElementById('entryTitle').value.trim();
+  const content = document.getElementById('entryContent').value.trim();
+  const mood = document.getElementById('entryMood').value;
+  if(!title || !content){alert('Please add a title and your thoughts.');return;}
+  const {error} = await db.from('diary_entries').insert({
+    user_id:currentUser.id,title,content,mood
+  });
+  if(error){alert(error.message);return;}
+  document.getElementById('entryTitle').value='';
+  document.getElementById('entryContent').value='';
+  await loadEntries();
+  alert('Your memory has been saved ♡');
+}
 
-                const title = document.createElement("h3");
-                title.textContent = entry.title;
+async function deleteEntry(id){
+  if(!confirm('Delete this diary entry?'))return;
+  const {error} = await db.from('diary_entries').delete().eq('id',id);
+  if(error){alert(error.message);return;}
+  await loadEntries();
+}
 
-                const details = document.createElement("p");
-                details.textContent =
-                    entry.date + " · " + entry.mood;
+function safe(value){
+  return String(value ?? '').replace(/[&<>"']/g,c=>({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  })[c]);
+}
 
-                const content = document.createElement("p");
-                content.textContent = entry.text;
-                content.className = "entry-content";
+function entryHTML(e){
+  return `<div class="entry">
+    <h3>${safe(e.title)}</h3>
+    <p class="muted">${new Date(e.created_at).toLocaleDateString()} · ${safe(e.mood || '')}</p>
+    <p>${safe(e.content).replace(/\n/g,'<br>')}</p>
+    <button class="danger" onclick="deleteEntry('${safe(e.id)}')">Delete</button>
+  </div>`;
+}
 
-                const remove = document.createElement("button");
-                remove.textContent = "delete entry";
-                remove.className = "delete-button";
+function renderEntries(){
+  const html = diaryEntries.length ? diaryEntries.map(entryHTML).join('') : '<p class="muted">No entries yet. Write your first memory ♡</p>';
+  document.getElementById('entries').innerHTML=html;
+  document.getElementById('latest').innerHTML=diaryEntries.length ? entryHTML(diaryEntries[0]) : 'Your first memory is waiting to be written ♡';
+  document.getElementById('memoryList').innerHTML=html;
+}
 
-                remove.addEventListener("click", () => {
-                    if (confirm("Delete this diary entry?")) {
-                        diaryEntries.splice(index, 1);
-                        localStorage.setItem(
-                            "myDiaryEntries",
-                            JSON.stringify(diaryEntries)
-                        );
-                        displayEntries();
-                    }
-                });
+function showCalendarEntries(){
+  const date = document.getElementById('calendarDate').value;
+  const found = diaryEntries.filter(e=>e.created_at.slice(0,10)===date);
+  document.getElementById('calendarEntries').innerHTML=found.length ? found.map(entryHTML).join('') : 'No entries for this date ♡';
+}
 
-                card.append(title, details, content, remove);
-                container.appendChild(card);
-            });
-        }
-
-        function saveEntry() {
-            const title = document.getElementById("entryTitle").value.trim();
-            const text = document.getElementById("entryText").value.trim();
-            const mood = document.getElementById("mood").value;
-
-            if (!title || !text) {
-                document.getElementById("message").textContent =
-                    "please add a title and your little story ♡";
-                return;
-            }
-
-            diaryEntries.unshift({
-                title: title,
-                text: text,
-                mood: mood,
-                date: today.toLocaleDateString()
-            });
-
-            localStorage.setItem(
-                "myDiaryEntries",
-                JSON.stringify(diaryEntries)
-            );
-
-            document.getElementById("entryTitle").value = "";
-            document.getElementById("entryText").value = "";
-            document.getElementById("message").textContent =
-                "your little memory has been saved! ♡";
-
-            displayEntries();
-        }
-
-        displayEntries();
-    </script>
-
+db.auth.onAuthStateChange((event,session)=>{
+  if(session && !currentUser) loadApp();
+});
+db.auth.getSession().then(({data})=>{
+  if(data.session) loadApp();
+});
+</script>
 </body>
 </html>
