@@ -10,29 +10,31 @@
 
 <style>
 :root{
- --pink:#f6cadd;
- --pink-dark:#cf83a6;
- --lavender:#ded4fa;
- --blue:#d6edfa;
- --yellow:#fff0bd;
- --cream:#fffafd;
- --text:#76576d;
- --muted:#ad91a5;
- --white:#fff;
+ --pink:#f6cadd;--pink-dark:#cf83a6;--lavender:#ded4fa;
+ --blue:#d6edfa;--yellow:#fff0bd;--cream:#fffafd;
+ --text:#76576d;--muted:#ad91a5;--white:#fff;
+}
+body[data-theme="lavender"]{
+ --pink:#ddd1fa;--pink-dark:#927ac5;--cream:#fcfaff;
+ --text:#695b83;--muted:#a395b8;
+}
+body[data-theme="blue"]{
+ --pink:#d5eafa;--pink-dark:#719fc5;--cream:#f8fcff;
+ --text:#58748b;--muted:#91aabe;
+}
+body[data-theme="mint"]{
+ --pink:#d3eee2;--pink-dark:#6da98d;--cream:#f8fffb;
+ --text:#587967;--muted:#91b09f;
 }
 *{box-sizing:border-box}
 body{
- margin:0;
- background:linear-gradient(135deg,#fff5fa,#f8f2ff,#f0f9ff);
- color:var(--text);
- font-family:'DM Sans',sans-serif;
- min-height:100vh;
+ margin:0;background:linear-gradient(135deg,#fff5fa,#f8f2ff,#f0f9ff);
+ color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;
 }
 button{
  border:0;border-radius:16px;padding:12px 18px;
- background:var(--pink-dark);color:white;
- font-weight:700;cursor:pointer;font-family:inherit;
- transition:.2s;
+ background:var(--pink-dark);color:white;font-weight:700;
+ cursor:pointer;font-family:inherit;transition:.2s;
 }
 button:hover{transform:translateY(-2px);filter:brightness(1.04)}
 .secondary{background:#f5e5f1;color:#a56c91}
@@ -40,135 +42,105 @@ button:hover{transform:translateY(-2px);filter:brightness(1.04)}
 input,textarea,select{
  width:100%;padding:13px;margin:8px 0 16px;
  border:1px solid #efd6e7;border-radius:14px;
- background:#fffafd;color:var(--text);
- font:inherit;outline:none;
+ background:var(--cream);color:var(--text);font:inherit;outline:none;
 }
 input:focus,textarea:focus,select:focus{
- border-color:#d99cbe;
- box-shadow:0 0 0 3px #f8e5f0;
+ border-color:var(--pink-dark);box-shadow:0 0 0 3px #f8e5f0;
 }
 textarea{min-height:145px;resize:vertical}
 label{font-size:13px;font-weight:700}
 h1,h2,h3{font-family:'Playfair Display',serif;font-weight:500}
-h1{font-size:35px;color:#bd7fa5}
-h2{font-size:24px;color:#b77eaa}
+h1{font-size:35px;color:var(--pink-dark)}
+h2{font-size:24px;color:var(--pink-dark)}
 .muted{font-size:13px;color:var(--muted)}
 .center{text-align:center}
 .hidden{display:none!important}
-
-/* LOGIN */
-#auth{
- max-width:450px;margin:45px auto;padding:18px;
-}
+#auth{max-width:450px;margin:45px auto;padding:18px}
 .auth-card{
- background:#ffffffdf;border:2px solid white;
- border-radius:30px;padding:30px;
- box-shadow:0 12px 40px #d9afd126;
+ background:#ffffffdf;border:2px solid white;border-radius:30px;
+ padding:30px;box-shadow:0 12px 40px #d9afd126;
 }
 .unicorn{font-size:65px;margin-bottom:4px}
-.logo{
- font-family:'Playfair Display',serif;
- font-style:italic;color:#c77ea5;font-size:27px;
-}
+.logo{font-family:'Playfair Display',serif;font-style:italic;color:var(--pink-dark);font-size:27px}
 #auth button{width:100%;margin:5px 0}
-
-/* MAIN LAYOUT */
-.app-layout{
- display:flex;min-height:100vh;
-}
+.app-layout{display:flex;min-height:100vh}
 .sidebar{
- width:235px;flex-shrink:0;
- background:#ffffffd9;
- border-right:1px solid #f2dfeb;
- padding:25px 16px;
- position:sticky;top:0;height:100vh;
- display:flex;flex-direction:column;
+ width:235px;flex-shrink:0;background:#ffffffd9;
+ border-right:1px solid #f2dfeb;padding:25px 16px;
+ position:sticky;top:0;height:100vh;display:flex;flex-direction:column;
 }
 .sidebar-logo{text-align:center;margin-bottom:28px}
 .sidebar-logo .unicorn{font-size:48px}
 .nav-btn{
- display:block;width:100%;text-align:left;
- background:transparent;color:#94728e;
- margin:5px 0;padding:13px 15px;
+ display:block;width:100%;text-align:left;background:transparent;
+ color:#94728e;margin:5px 0;padding:13px 15px;
  border-radius:15px;font-size:14px;
 }
-.nav-btn.active,.nav-btn:hover{
- background:#f9e7f1;color:#bd7299;
-}
+.nav-btn.active,.nav-btn:hover{background:#f9e7f1;color:var(--pink-dark)}
 .sidebar-bottom{margin-top:auto}
 .content-area{flex:1;min-width:0}
 .topbar{
  display:flex;justify-content:space-between;align-items:center;
- padding:17px 28px;background:#ffffffbd;
- border-bottom:1px solid #f2dfeb;
+ padding:17px 28px;background:#ffffffbd;border-bottom:1px solid #f2dfeb;
 }
 .topbar small{color:var(--muted)}
+.top-profile{display:flex;align-items:center;gap:10px}
 main{max-width:1000px;margin:30px auto;padding:0 25px}
 .page-title{margin-bottom:4px}
 .card{
- background:#ffffffdf;border:1px solid #f2ddeb;
- border-radius:23px;padding:23px;margin:17px 0;
- box-shadow:0 7px 24px #d6b2c515;
+ background:#ffffffdf;border:1px solid #f2ddeb;border-radius:23px;
+ padding:23px;margin:17px 0;box-shadow:0 7px 24px #d6b2c515;
 }
 .hero{
  background:linear-gradient(120deg,#fce3ef,#e9e0ff,#e0f3ff);
- border:2px solid white;border-radius:28px;
- padding:30px;text-align:center;
+ border:2px solid white;border-radius:28px;padding:30px;text-align:center;
 }
 .hero h2{font-size:28px;color:#a875a7}
 .hero-emoji{font-size:48px}
-.grid{
- display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
- gap:16px;
-}
-.entry{
- border-bottom:1px solid #f3e4ed;padding:15px 0;
- overflow-wrap:anywhere;
-}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.entry{border-bottom:1px solid #f3e4ed;padding:15px 0;overflow-wrap:anywhere}
 .entry h3{font-size:21px;margin:0 0 6px}
 .entry p{line-height:1.65}
 .entry:last-child{border:0}
-.pill{
- display:inline-block;background:#f8e9f3;
- color:#a97599;border-radius:30px;
- padding:6px 11px;font-size:12px;
-}
+.pill{display:inline-block;background:#f8e9f3;color:#a97599;border-radius:30px;padding:6px 11px;font-size:12px}
 .small-button{padding:8px 12px;font-size:12px}
-.mood-options{
- display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 15px;
+.mood-options,.sticker-options{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 15px}
+.mood-options button,.sticker-options button{
+ background:#f8edf5;color:#94718d;border:2px solid transparent;padding:10px 13px;
 }
-.mood-options button{
- background:#f8edf5;color:#94718d;
- border:2px solid transparent;padding:10px 13px;
+.mood-options button.selected,.sticker-options button.selected{
+ background:#f5dce9;border-color:var(--pink-dark);
 }
-.mood-options button.selected{
- background:#f5dce9;border-color:#d99cbe;
+.qr-box{text-align:center;background:linear-gradient(140deg,#fff0f7,#f0eaff);border-radius:22px;padding:22px}
+.qr-box img{width:170px;height:170px;max-width:100%;padding:9px;background:white;border-radius:15px}
+.avatar{
+ width:54px;height:54px;border-radius:50%;object-fit:cover;
+ border:3px solid white;box-shadow:0 2px 10px #d6b2c5;
+ background:#f9e7f1;
 }
-.qr-box{
- text-align:center;background:linear-gradient(140deg,#fff0f7,#f0eaff);
- border-radius:22px;padding:22px;
+.avatar-large{width:100px;height:100px}
+.avatar-placeholder{
+ width:54px;height:54px;border-radius:50%;background:#f9e7f1;
+ display:flex;align-items:center;justify-content:center;font-size:25px;
+ border:3px solid white;
 }
-.qr-box img{
- width:170px;height:170px;max-width:100%;
- padding:9px;background:white;border-radius:15px;
+.theme-options{display:flex;flex-wrap:wrap;gap:10px}
+.theme-choice{
+ background:#fff;color:var(--text);border:2px solid #eee;
+ min-width:105px;
 }
+.theme-choice.selected{border-color:var(--pink-dark)}
+.theme-dot{display:inline-block;width:15px;height:15px;border-radius:50%;vertical-align:middle;margin-right:5px}
 footer{text-align:center;padding:30px;color:#b99caf;font-size:12px}
-
 @media(max-width:700px){
  .sidebar{
-  position:fixed;top:auto;bottom:0;left:0;right:0;
-  width:100%;height:auto;padding:7px 5px;
-  border-right:0;border-top:1px solid #f2dfeb;
+  position:fixed;top:auto;bottom:0;left:0;right:0;width:100%;
+  height:auto;padding:7px 5px;border-right:0;border-top:1px solid #f2dfeb;
   z-index:10;display:block;
  }
  .sidebar-logo,.sidebar-bottom{display:none}
- .nav-list{
-  display:flex;justify-content:space-around;gap:2px;
- }
- .nav-btn{
-  width:auto;flex:1;text-align:center;
-  margin:0;padding:10px 3px;font-size:10px;
- }
+ .nav-list{display:flex;justify-content:space-around;gap:2px}
+ .nav-btn{width:auto;flex:1;text-align:center;margin:0;padding:10px 3px;font-size:10px}
  .content-area{padding-bottom:70px}
  .topbar{padding:14px 17px}
  main{padding:0 15px;margin:22px auto}
@@ -179,9 +151,8 @@ footer{text-align:center;padding:30px;color:#b99caf;font-size:12px}
 </style>
 </head>
 
-<body>
+<body data-theme="pink">
 
-<!-- LOGIN -->
 <section id="auth">
  <div class="auth-card center">
   <div class="unicorn">🦄</div>
@@ -189,29 +160,23 @@ footer{text-align:center;padding:30px;color:#b99caf;font-size:12px}
   <h1>your magical little world</h1>
   <p class="muted">A safe little place for all your thoughts, dreams, and memories.</p>
   <p id="authMessage" class="muted"></p>
-
   <label>Email address</label>
   <input id="email" type="email" placeholder="your@email.com">
-
   <label>Password</label>
   <input id="password" type="password" placeholder="At least 6 characters">
-
   <button onclick="signUp()">Create my account ♡</button>
   <button class="secondary" onclick="signIn()">Log in ✨</button>
   <p class="muted">Your diary is private to your account.</p>
  </div>
 </section>
 
-<!-- APP -->
 <div id="app" class="app-layout hidden">
-
  <aside class="sidebar">
   <div class="sidebar-logo">
    <div class="unicorn">🦄</div>
    <div class="logo">dear diary ♡</div>
    <p class="muted">a little bit of magic</p>
   </div>
-
   <div class="nav-list">
    <button class="nav-btn active" data-page="home" onclick="showPage('home')">🏡 Home</button>
    <button class="nav-btn" data-page="diary" onclick="showPage('diary')">📖 Diary</button>
@@ -219,24 +184,20 @@ footer{text-align:center;padding:30px;color:#b99caf;font-size:12px}
    <button class="nav-btn" data-page="memories" onclick="showPage('memories')">💌 Memories</button>
    <button class="nav-btn" data-page="settings" onclick="showPage('settings')">⚙️ Settings</button>
   </div>
-
-  <div class="sidebar-bottom center">
-   <p class="muted">made of dreams & stardust ✨</p>
-  </div>
+  <div class="sidebar-bottom center"><p class="muted">made of dreams & stardust ✨</p></div>
  </aside>
 
  <div class="content-area">
   <header class="topbar">
-   <div>
-    <strong>✨ your magical diary</strong><br>
-    <small id="todayText"></small>
+   <div><strong>✨ your magical diary</strong><br><small id="todayText"></small></div>
+   <div class="top-profile">
+    <span>🌷 ♡ 🌈</span>
+    <img id="topAvatar" class="avatar hidden" alt="Your profile picture">
+    <span id="topAvatarFallback" class="avatar-placeholder">🦄</span>
    </div>
-   <span>🌷 ♡ 🌈</span>
   </header>
 
   <main>
-
-   <!-- HOME -->
    <section id="home">
     <div class="hero">
      <div class="hero-emoji">🦄🌈✨</div>
@@ -245,47 +206,28 @@ footer{text-align:center;padding:30px;color:#b99caf;font-size:12px}
      <p>Every thought deserves a page. Every memory deserves a place.</p>
      <button onclick="showPage('diary')">Write something ♡</button>
     </div>
-
     <div class="grid">
-     <div class="card">
-      <h2>🌸 your memories</h2>
-      <div id="entryCount" class="logo">0</div>
-      <p class="muted">little moments saved</p>
-     </div>
-     <div class="card">
-      <h2>💗 today's reminder</h2>
-      <p>You don't have to have everything figured out. Take life one page at a time.</p>
-     </div>
+     <div class="card"><h2>🌸 your memories</h2><div id="entryCount" class="logo">0</div><p class="muted">little moments saved</p></div>
+     <div class="card"><h2>💗 today's reminder</h2><p>You don't have to have everything figured out. Take life one page at a time.</p></div>
     </div>
-
-    <div class="card">
-     <h2>💌 latest memories</h2>
-     <div id="latest" class="muted">Loading...</div>
-    </div>
-
+    <div class="card"><h2>💌 latest memories</h2><div id="latest" class="muted">Loading...</div></div>
     <div class="card qr-box">
      <div style="font-size:35px">🎀🌈</div>
      <h2>share a little magic!</h2>
      <p class="muted">Scan this QR code to visit Dear Diary.</p>
-     <img
-      src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https%3A%2F%2Fmoshieeesae-ops.github.io%2Fdear-diary%2F"
-      alt="QR code for Dear Diary website">
+     <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https%3A%2F%2Fmoshieeesae-ops.github.io%2Fdear-diary%2F" alt="QR code for Dear Diary">
      <p class="muted">Your magical diary awaits ♡</p>
      <button class="secondary" onclick="copyWebsite()">Copy website link</button>
     </div>
    </section>
 
-   <!-- DIARY -->
    <section id="diary" class="hidden">
     <h1 class="page-title">my little diary 📖</h1>
     <p class="muted">Let your thoughts flow like magic.</p>
-
     <div class="card">
      <h2>✍️ create a new memory</h2>
-
      <label>Entry title</label>
      <input id="entryTitle" placeholder="Give this memory a title...">
-
      <label>How are you feeling?</label>
      <div class="mood-options" id="moodOptions">
       <button type="button" onclick="chooseMood('😊 Happy',this)" class="selected">😊 Happy</button>
@@ -296,24 +238,28 @@ footer{text-align:center;padding:30px;color:#b99caf;font-size:12px}
       <button type="button" onclick="chooseMood('😤 Frustrated',this)">😤 Frustrated</button>
       <button type="button" onclick="chooseMood('🥺 Anxious',this)">🥺 Anxious</button>
      </div>
-
+     <label>Choose a sticker</label>
+     <div class="sticker-options" id="stickerOptions">
+      <button type="button" class="selected" onclick="chooseSticker('🌸',this)">🌸</button>
+      <button type="button" onclick="chooseSticker('🦄',this)">🦄</button>
+      <button type="button" onclick="chooseSticker('🎀',this)">🎀</button>
+      <button type="button" onclick="chooseSticker('🌈',this)">🌈</button>
+      <button type="button" onclick="chooseSticker('⭐',this)">⭐</button>
+      <button type="button" onclick="chooseSticker('🧸',this)">🧸</button>
+      <button type="button" onclick="chooseSticker('🦋',this)">🦋</button>
+      <button type="button" onclick="chooseSticker('💗',this)">💗</button>
+      <button type="button" onclick="chooseSticker('🍓',this)">🍓</button>
+     </div>
      <label>Your thoughts</label>
      <textarea id="entryContent" placeholder="Dear diary, today..."></textarea>
-
      <button onclick="saveEntry()">Save my memory ♡</button>
     </div>
-
-    <div class="card">
-     <h2>🌷 all my entries</h2>
-     <div id="entries">Loading...</div>
-    </div>
+    <div class="card"><h2>🌷 all my entries</h2><div id="entries">Loading...</div></div>
    </section>
 
-   <!-- CALENDAR -->
    <section id="calendar" class="hidden">
     <h1 class="page-title">my memory calendar 🗓</h1>
     <p class="muted">Look back at the days you've written about.</p>
-
     <div class="card">
      <h2>🌈 choose a date</h2>
      <input id="calendarDate" type="date" onchange="showCalendarEntries()">
@@ -321,27 +267,44 @@ footer{text-align:center;padding:30px;color:#b99caf;font-size:12px}
     </div>
    </section>
 
-   <!-- MEMORIES -->
    <section id="memories" class="hidden">
     <h1 class="page-title">little memories 💌</h1>
     <p class="muted">A collection of moments worth keeping.</p>
-    <div class="card">
-     <h2>✨ your memory collection</h2>
-     <div id="memoryList">Loading...</div>
-    </div>
+    <div class="card"><h2>✨ your memory collection</h2><div id="memoryList">Loading...</div></div>
    </section>
 
-   <!-- SETTINGS -->
    <section id="settings" class="hidden">
     <h1 class="page-title">your settings ⚙️</h1>
 
+    <div class="card center">
+     <h2>🎀 your profile picture</h2>
+     <img id="settingsAvatar" class="avatar avatar-large hidden" alt="Your profile picture">
+     <div id="settingsAvatarFallback" class="avatar-placeholder avatar-large" style="margin:auto">🦄</div>
+     <p class="muted">Choose a picture for your magical profile.</p>
+     <label for="avatarFile">Upload a photo</label>
+     <input id="avatarFile" type="file" accept="image/png,image/jpeg,image/webp">
+     <button onclick="uploadAvatar()">Save profile picture ♡</button>
+     <p id="avatarMessage" class="muted"></p>
+    </div>
+
     <div class="card">
-     <h2>🎀 account information</h2>
+     <h2>🎨 choose your diary theme</h2>
+     <p class="muted">Pick the colors that make you happy!</p>
+     <div class="theme-options">
+      <button class="theme-choice selected" data-theme-choice="pink" onclick="changeTheme('pink')"><span class="theme-dot" style="background:#f6cadd"></span>Pink</button>
+      <button class="theme-choice" data-theme-choice="lavender" onclick="changeTheme('lavender')"><span class="theme-dot" style="background:#ddd1fa"></span>Lavender</button>
+      <button class="theme-choice" data-theme-choice="blue" onclick="changeTheme('blue')"><span class="theme-dot" style="background:#d5eafa"></span>Baby blue</button>
+      <button class="theme-choice" data-theme-choice="mint" onclick="changeTheme('mint')"><span class="theme-dot" style="background:#d3eee2"></span>Mint</button>
+     </div>
+     <p id="themeMessage" class="muted"></p>
+    </div>
+
+    <div class="card">
+     <h2>💌 account information</h2>
      <p class="muted">Currently logged in as:</p>
      <p id="accountEmail"></p>
      <button class="danger" onclick="signOut()">Log out</button>
     </div>
-
     <div class="card qr-box">
      <div style="font-size:35px">🦄</div>
      <h2>Dear Diary ♡</h2>
@@ -349,27 +312,24 @@ footer{text-align:center;padding:30px;color:#b99caf;font-size:12px}
      <p class="muted">Your diary entries are linked to your own account.</p>
     </div>
    </section>
-
   </main>
-
   <footer>made with ♡, rainbows, and a little magic</footer>
  </div>
 </div>
 
 <script>
-const SUPABASE_URL = "https://budoeuxdctpewdujhwwz.supabase.co";
-const SUPABASE_KEY = "sb_publishable_CPDvOfMxb0MqhDA9Xy8VvA_ZGoPo8Df";
+const SUPABASE_URL="https://budoeuxdctpewdujhwwz.supabase.co";
+const SUPABASE_KEY="sb_publishable_CPDvOfMxb0MqhDA9Xy8VvA_ZGoPo8Df";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let currentUser=null;
+let diaryEntries=[];
+let selectedMood="😊 Happy";
+let selectedSticker="🌸";
 
-let currentUser = null;
-let diaryEntries = [];
-let selectedMood = "😊 Happy";
-
-document.getElementById('todayText').textContent =
- new Date().toLocaleDateString(undefined,{
-  weekday:'long',month:'long',day:'numeric',year:'numeric'
- });
+document.getElementById('todayText').textContent=new Date().toLocaleDateString(undefined,{
+ weekday:'long',month:'long',day:'numeric',year:'numeric'
+});
 
 function message(text){
  document.getElementById('authMessage').textContent=text;
@@ -378,31 +338,22 @@ function message(text){
 async function signUp(){
  const email=document.getElementById('email').value.trim();
  const password=document.getElementById('password').value;
-
  if(!email||password.length<6){
   message('Enter a valid email and a password with at least 6 characters.');
   return;
  }
-
  const {error}=await db.auth.signUp({
   email,password,
   options:{emailRedirectTo:location.href.split('#')[0]}
  });
-
  message(error?error.message:'Account created! Check your email to confirm your account.');
 }
 
 async function signIn(){
  const email=document.getElementById('email').value.trim();
  const password=document.getElementById('password').value;
-
  const {error}=await db.auth.signInWithPassword({email,password});
-
- if(error){
-  message(error.message);
-  return;
- }
-
+ if(error){message(error.message);return;}
  await loadApp();
 }
 
@@ -410,7 +361,6 @@ async function signOut(){
  await db.auth.signOut();
  currentUser=null;
  diaryEntries=[];
-
  document.getElementById('app').classList.add('hidden');
  document.getElementById('auth').classList.remove('hidden');
  message('You have logged out. See you soon! ♡');
@@ -418,14 +368,13 @@ async function signOut(){
 
 async function loadApp(){
  const {data:{user},error}=await db.auth.getUser();
-
  if(error||!user)return;
-
  currentUser=user;
  document.getElementById('auth').classList.add('hidden');
  document.getElementById('app').classList.remove('hidden');
  document.getElementById('accountEmail').textContent=user.email;
-
+ applyTheme(user.user_metadata?.theme||'pink');
+ updateAvatarUI(user.user_metadata?.avatar_url||'');
  await loadEntries();
  showPage('home');
 }
@@ -434,65 +383,49 @@ function showPage(page){
  ['home','diary','calendar','memories','settings'].forEach(p=>{
   document.getElementById(p).classList.toggle('hidden',p!==page);
  });
-
  document.querySelectorAll('.nav-btn').forEach(btn=>{
   btn.classList.toggle('active',btn.dataset.page===page);
  });
-
  window.scrollTo({top:0,behavior:'smooth'});
 }
 
 function chooseMood(mood,button){
  selectedMood=mood;
- document.querySelectorAll('#moodOptions button').forEach(b=>{
-  b.classList.remove('selected');
- });
+ document.querySelectorAll('#moodOptions button').forEach(b=>b.classList.remove('selected'));
+ button.classList.add('selected');
+}
+
+function chooseSticker(sticker,button){
+ selectedSticker=sticker;
+ document.querySelectorAll('#stickerOptions button').forEach(b=>b.classList.remove('selected'));
  button.classList.add('selected');
 }
 
 async function loadEntries(){
  const {data,error}=await db.from('diary_entries')
-  .select('*')
-  .order('created_at',{ascending:false});
-
- if(error){
-  alert(error.message);
-  return;
- }
-
+  .select('*').order('created_at',{ascending:false});
+ if(error){alert(error.message);return;}
  diaryEntries=data||[];
  renderEntries();
 }
 
 async function saveEntry(){
- if(!currentUser){
-  alert('Please log in first.');
-  return;
- }
-
+ if(!currentUser){alert('Please log in first.');return;}
  const title=document.getElementById('entryTitle').value.trim();
  const content=document.getElementById('entryContent').value.trim();
-
- if(!title||!content){
-  alert('Please add a title and your thoughts.');
-  return;
- }
+ if(!title||!content){alert('Please add a title and your thoughts.');return;}
 
  const {error}=await db.from('diary_entries').insert({
   user_id:currentUser.id,
   title,
   content,
-  mood:selectedMood
+  mood:selectedMood,
+  sticker:selectedSticker
  });
-
- if(error){
-  alert(error.message);
-  return;
- }
+ if(error){alert(error.message);return;}
 
  document.getElementById('entryTitle').value='';
  document.getElementById('entryContent').value='';
-
  await loadEntries();
  alert('Your memory has been saved! ♡');
  showPage('diary');
@@ -500,31 +433,20 @@ async function saveEntry(){
 
 async function deleteEntry(id){
  if(!confirm('Are you sure you want to delete this memory?'))return;
-
- const {error}=await db.from('diary_entries')
-  .delete().eq('id',id);
-
- if(error){
-  alert(error.message);
-  return;
- }
-
+ const {error}=await db.from('diary_entries').delete().eq('id',id);
+ if(error){alert(error.message);return;}
  await loadEntries();
 }
 
 function safe(value){
  return String(value??'').replace(/[&<>"']/g,c=>({
-  '&':'&amp;',
-  '<':'&lt;',
-  '>':'&gt;',
-  '"':'&quot;',
-  "'":'&#39;'
+  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
  })[c]);
 }
 
 function entryHTML(e){
  return `<div class="entry">
- <h3>🌸 ${safe(e.title)}</h3>
+ <h3>${safe(e.sticker||'🌸')} ${safe(e.title)}</h3>
  <p class="muted">${new Date(e.created_at).toLocaleDateString()} · ${safe(e.mood||'')}</p>
  <p>${safe(e.content).replace(/\n/g,'<br>')}</p>
  <button class="danger small-button" onclick="deleteEntry('${safe(e.id)}')">Delete entry</button>
@@ -535,61 +457,41 @@ function renderEntries(){
  const html=diaryEntries.length?
   diaryEntries.map(entryHTML).join(''):
   '<p class="muted">No memories yet. Write your first one! ♡</p>';
-
  document.getElementById('entries').innerHTML=html;
  document.getElementById('memoryList').innerHTML=html;
-
  document.getElementById('latest').innerHTML=diaryEntries.length?
   entryHTML(diaryEntries[0]):
   'Your first little memory is waiting to be written. 🦄';
-
  document.getElementById('entryCount').textContent=diaryEntries.length;
 }
 
 function showCalendarEntries(){
  const date=document.getElementById('calendarDate').value;
-
  const found=diaryEntries.filter(e=>{
   const d=new Date(e.created_at);
-  const localDate=[
-   d.getFullYear(),
-   String(d.getMonth()+1).padStart(2,'0'),
-   String(d.getDate()).padStart(2,'0')
-  ].join('-');
+  const localDate=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
   return localDate===date;
  });
-
  document.getElementById('calendarEntries').innerHTML=found.length?
-  found.map(entryHTML).join(''):
-  'No entries for this date. ♡';
+  found.map(entryHTML).join(''):'No entries for this date. ♡';
 }
 
-function copyWebsite(){
- const link='https://moshieeesae-ops.github.io/dear-diary/';
-
- if(navigator.clipboard && window.isSecureContext){
-  navigator.clipboard.writeText(link)
-   .then(()=>alert('Website link copied! ♡'))
-   .catch(()=>prompt('Copy your website link:',link));
- }else{
-  prompt('Copy your website link:',link);
- }
+function applyTheme(theme){
+ const allowed=['pink','lavender','blue','mint'];
+ if(!allowed.includes(theme))theme='pink';
+ document.body.dataset.theme=theme;
+ document.querySelectorAll('[data-theme-choice]').forEach(btn=>{
+  btn.classList.toggle('selected',btn.dataset.themeChoice===theme);
+ });
 }
 
-db.auth.onAuthStateChange((event,session)=>{
- if(session && !currentUser){
-  loadApp();
- }else if(!session && currentUser){
-  currentUser=null;
-  document.getElementById('app').classList.add('hidden');
-  document.getElementById('auth').classList.remove('hidden');
- }
-});
-
-db.auth.getSession().then(({data})=>{
- if(data.session)loadApp();
-});
-</script>
-
-</body>
-</html>
+async function changeTheme(theme){
+ if(!currentUser)return;
+ applyTheme(theme);
+ const previous={...(currentUser.user_metadata||{})};
+ const {data,error}=await db.auth.updateUser({
+  data:{...previous,theme}
+ });
+ if(error){
+  alert('Could not save theme: '+error.message);
+  applyThe
