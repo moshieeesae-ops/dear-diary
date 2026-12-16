@@ -486,12 +486,22 @@ function applyTheme(theme){
 }
 
 async function changeTheme(theme){
- if(!currentUser)return;
- applyTheme(theme);
- const previous={...(currentUser.user_metadata||{})};
- const {data,error}=await db.auth.updateUser({
-  data:{...previous,theme}
- });
- if(error){
-  alert('Could not save theme: '+error.message);
-  applyThe 
+  if(!currentUser)return;
+
+  applyTheme(theme);
+
+  const previous={...(currentUser.user_metadata||{})};
+
+  const {data,error}=await db.auth.updateUser({
+    data:{...previous,theme}
+  });
+
+  if(error){
+    alert('Could not save theme: '+error.message);
+    applyTheme(previous.theme || 'pink');
+    return;
+  }
+
+  currentUser=data.user;
+}
+ 
