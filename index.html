@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>dear, diary ♡</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <p class="tiny">୨୧ a little space for myself ୨୧</p>
+        <h1>dear, diary ♡</h1>
+        <p>collecting little moments, one page at a time.</p>
+    </header>
+
+    <nav>
+        <a href="#home">home</a>
+        <a href="#write">write</a>
+        <a href="#memories">memories</a>
+        <a href="#about">about</a>
+    </nav>
+
+    <main id="home">
+
+        <section class="welcome">
+            <p class="date" id="today"></p>
+            <h2>hello, lovely soul ♡</h2>
+            <p>take a deep breath. you're allowed to begin again.</p>
+        </section>
+
+        <section id="write" class="diary-box">
+            <h2>♡ today's little entry</h2>
+            <input id="entryTitle" type="text"
+                placeholder="give your entry a title...">
+
+            <select id="mood">
+                <option value="☁️">☁️ feeling cloudy</option>
+                <option value="🌷">🌷 feeling happy</option>
+                <option value="🌧️">🌧️ feeling sad</option>
+                <option value="🦋">🦋 feeling peaceful</option>
+                <option value="✨">✨ feeling excited</option>
+                <option value="🌙">🌙 feeling tired</option>
+            </select>
+
+            <textarea id="entryText"
+                placeholder="dear diary, today..."></textarea>
+
+            <button onclick="saveEntry()">save my entry ♡</button>
+            <p id="message"></p>
+        </section>
+
+        <section id="memories" class="memories">
+            <h2>♡ little memories</h2>
+            <p>your saved thoughts and moments live here.</p>
+            <div id="entries">
+                <p class="empty">no memories yet. let's make some! ♡</p>
+            </div>
+        </section>
+
+        <section id="about" class="about">
+            <h2>about this little space ♡</h2>
+            <p>
+                this is my personal corner of the internet.
+                a place where i can write freely, keep memories,
+                and appreciate the little things in life.
+            </p>
+        </section>
+
+    </main>
+
+    <footer>
+        made with love, just for me ୨୧
+    </footer>
+
+    <script>
+        const today = new Date();
+
+        document.getElementById("today").textContent =
+            today.toLocaleDateString("en-US", {
+                weekday: "long",
+                year: "numeric",
+                month: "long",
+                day: "numeric"
+            });
+
+        let diaryEntries = JSON.parse(
+            localStorage.getItem("myDiaryEntries") || "[]"
+        );
+
+        function displayEntries() {
+            const container = document.getElementById("entries");
+
+            if (diaryEntries.length === 0) {
+                container.innerHTML =
+                    '<p class="empty">no memories yet. let\'s make some! ♡</p>';
+                return;
+            }
+
+            container.innerHTML = "";
+
+            diaryEntries.forEach((entry, index) => {
+                const card = document.createElement("article");
+                card.className = "memory-card";
+
+                const title = document.createElement("h3");
+                title.textContent = entry.title;
+
+                const details = document.createElement("p");
+                details.textContent =
+                    entry.date + " · " + entry.mood;
+
+                const content = document.createElement("p");
+                content.textContent = entry.text;
+                content.className = "entry-content";
+
+                const remove = document.createElement("button");
+                remove.textContent = "delete entry";
+                remove.className = "delete-button";
+
+                remove.addEventListener("click", () => {
+                    if (confirm("Delete this diary entry?")) {
+                        diaryEntries.splice(index, 1);
+                        localStorage.setItem(
+                            "myDiaryEntries",
+                            JSON.stringify(diaryEntries)
+                        );
+                        displayEntries();
+                    }
+                });
+
+                card.append(title, details, content, remove);
+                container.appendChild(card);
+            });
+        }
+
+        function saveEntry() {
+            const title = document.getElementById("entryTitle").value.trim();
+            const text = document.getElementById("entryText").value.trim();
+            const mood = document.getElementById("mood").value;
+
+            if (!title || !text) {
+                document.getElementById("message").textContent =
+                    "please add a title and your little story ♡";
+                return;
+            }
+
+            diaryEntries.unshift({
+                title: title,
+                text: text,
+                mood: mood,
+                date: today.toLocaleDateString()
+            });
+
+            localStorage.setItem(
+                "myDiaryEntries",
+                JSON.stringify(diaryEntries)
+            );
+
+            document.getElementById("entryTitle").value = "";
+            document.getElementById("entryText").value = "";
+            document.getElementById("message").textContent =
+                "your little memory has been saved! ♡";
+
+            displayEntries();
+        }
+
+        displayEntries();
+    </script>
+
+</body>
+</html>
